@@ -1,0 +1,13 @@
+# Сборка из готовых файлов без npm и без сети (запускается из download-prebuilt.bat)
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.prebuilt
+      network: none
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.prebuilt
+      network: none

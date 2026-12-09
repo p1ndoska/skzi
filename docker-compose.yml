@@ -1,0 +1,62 @@
+# Обычная сборка: docker-compose up -d --build
+# Без npm (готовая сборка): download-prebuilt.bat
+services:
+  postgres:
+    image: postgres:15
+    container_name: skzi-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-prisma}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-prisma}
+      POSTGRES_DB: ${POSTGRES_DB:-skzidb}
+    ports:
+      - "${POSTGRES_PORT:-5437}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    networks:
+      - skzi-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-prisma}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: skzi-backend
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      PORT: 3000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-prisma}:${POSTGRES_PASSWORD:-prisma}@skzi-postgres:5432/${POSTGRES_DB:-skzidb}?schema=public
+      SECRET_KEY: ${SECRET_KEY:-change-me}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:8085}
+      INITIAL_ADMIN_EMAIL: ${INITIAL_ADMIN_EMAIL:-admin@skzi.local}
+      INITIAL_ADMIN_PASSWORD: ${INITIAL_ADMIN_PASSWORD:-admin123}
+    ports:
+      - "${BACKEND_PORT:-3004}:3000"
+    volumes:
+      - ./backend/uploads:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - skzi-network
+
+  frontend:
+    build: ./frontend
+    container_name: skzi-frontend
+    ports:
+      - "${FRONTEND_PORT:-8085}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - skzi-network
+
+networks:
+  skzi-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
