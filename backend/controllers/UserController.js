@@ -1,20 +1,43 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const prisma = require('../prisma/client');
-const { validatePassword } = require('../utils/passwordValidator');
+const {
+  validatePassword,
+  getPasswordExpiresAt,
+  isPasswordExpired,
+  needsPasswordChange,
+} = require('../utils/passwordValidator');
 
-const signToken = (user) =>
-  jwt.sign(
-    { userId: user.id, email: user.email, mustChangePassword: user.mustChangePassword },
+const toPublicUser = (user) => {
+  const passwordExpired = isPasswordExpired(user);
+  const mustChangePassword = needsPasswordChange(user);
+  const passwordExpiresAt = user.mustChangePassword ? null : getPasswordExpiresAt(user);
+
+  return {
+    id: user.id,
+    email: user.email,
+    role: user.role,
+    mustChangePassword,
+    passwordExpired,
+    passwordChangedAt: user.passwordChangedAt ? user.passwordChangedAt.toISOString() : null,
+    passwordExpiresAt: passwordExpiresAt ? passwordExpiresAt.toISOString() : null,
+  };
+};
+
+const signToken = (user) => {
+  const pub = toPublicUser(user);
+  return jwt.sign(
+    {
+      userId: pub.id,
+      email: pub.email,
+      role: pub.role,
+      mustChangePassword: pub.mustChangePassword,
+      passwordExpiresAt: pub.passwordExpiresAt,
+    },
     process.env.SECRET_KEY,
     { expiresIn: '12h' }
   );
-
-const toPublicUser = (user) => ({
-  id: user.id,
-  email: user.email,
-  mustChangePassword: user.mustChangePassword,
-});
+};
 
 const UserController = {
   login: async (req, res) => {

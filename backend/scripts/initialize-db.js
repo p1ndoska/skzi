@@ -1,22 +1,37 @@
-// Создаёт первого пользователя, если таблица пользователей пуста.
+// Создаёт администратора по умолчанию, если пользователей ещё нет.
 // Пароль из .env — временный: при первом входе его нужно сменить.
 const bcrypt = require('bcryptjs');
 const prisma = require('../prisma/client');
 
 async function initializeDb() {
-  const count = await prisma.user.count();
-  if (count > 0) {
-    console.log('Пользователи уже есть, начальный пользователь не создаётся');
+  const email = (process.env.INITIAL_ADMIN_EMAIL || 'admin@skzi.local').trim().toLowerCase();
+  const password = process.env.INITIAL_ADMIN_PASSWORD || 'admin123';
+
+  const adminCount = await prisma.user.count({ where: { role: 'ADMIN' } });
+  if (adminCount > 0) {
+    console.log('Администратор уже существует, начальный администратор не создаётся');
     return;
   }
 
-  const email = (process.env.INITIAL_ADMIN_EMAIL || 'admin@skzi.local').trim().toLowerCase();
-  const password = process.env.INITIAL_ADMIN_PASSWORD || 'admin';
+  const existing = await prisma.user.findUnique({ where: { email } });
+  if (existing) {
+    await prisma.user.update({
+      where: { id: existing.id },
+      data: { role: 'ADMIN' },
+    });
+    console.log(`Пользователю ${email} назначена роль администратора`);
+    return;
+  }
 
   await prisma.user.create({
-    data: { email, password: await bcrypt.hash(password, 10), mustChangePassword: true },
+    data: {
+      email,
+      password: await bcrypt.hash(password, 10),
+      role: 'ADMIN',
+      mustChangePassword: true,
+    },
   });
-  console.log(`Создан начальный пользователь ${email} (нужно сменить пароль при первом входе)`);
+  console.log(`Создан администратор по умолчанию ${email} (нужно сменить пароль при первом входе)`);
 }
 
 initializeDb()

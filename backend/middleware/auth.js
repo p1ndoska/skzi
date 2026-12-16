@@ -19,10 +19,26 @@ const authenticateToken = (req, res, next) => {
 
 // Для всех защищённых маршрутов, кроме смены пароля
 const requirePasswordChanged = (req, res, next) => {
-  if (req.user?.mustChangePassword) {
-    return res.status(403).json({ error: 'Необходимо сменить пароль', mustChangePassword: true });
+  const expired =
+    req.user?.passwordExpiresAt && Date.now() >= new Date(req.user.passwordExpiresAt).getTime();
+
+  if (req.user?.mustChangePassword || expired) {
+    return res.status(403).json({
+      error: expired
+        ? 'Срок действия пароля (2 месяца) истёк. Необходимо сменить пароль'
+        : 'Необходимо сменить пароль',
+      mustChangePassword: true,
+      passwordExpired: Boolean(expired),
+    });
   }
   next();
 };
 
-module.exports = { authenticateToken, requirePasswordChanged };
+const requireAdmin = (req, res, next) => {
+  if (req.user?.role !== 'ADMIN') {
+    return res.status(403).json({ error: 'Доступ разрешён только администратору' });
+  }
+  next();
+};
+
+module.exports = { authenticateToken, requirePasswordChanged, requireAdmin };

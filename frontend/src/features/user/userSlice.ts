@@ -4,7 +4,11 @@ import type { PayloadAction } from "@reduxjs/toolkit";
 export interface User {
   id: number;
   email: string;
+  role: "ADMIN" | "USER";
   mustChangePassword: boolean;
+  passwordExpired?: boolean;
+  passwordChangedAt?: string | null;
+  passwordExpiresAt?: string | null;
 }
 
 interface AuthState {
@@ -36,6 +40,17 @@ const userSlice = createSlice({
       localStorage.setItem("token", action.payload.token);
       localStorage.setItem("user", JSON.stringify(action.payload.user));
     },
+    setUser: (state, action: PayloadAction<User>) => {
+      state.user = action.payload;
+      localStorage.setItem("user", JSON.stringify(action.payload));
+    },
+    markPasswordChangeRequired: (state, action: PayloadAction<{ passwordExpired: boolean }>) => {
+      if (state.user) {
+        state.user.mustChangePassword = true;
+        state.user.passwordExpired = action.payload.passwordExpired;
+        localStorage.setItem("user", JSON.stringify(state.user));
+      }
+    },
     logout: (state) => {
       state.user = null;
       state.token = null;
@@ -45,5 +60,5 @@ const userSlice = createSlice({
   },
 });
 
-export const { setCredentials, logout } = userSlice.actions;
+export const { setCredentials, setUser, markPasswordChangeRequired, logout } = userSlice.actions;
 export default userSlice.reducer;
