@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   useCreateSkziRecordMutation,
   useDeleteSkziRecordMutation,
@@ -8,8 +7,6 @@ import {
 } from "@/app/services/skziApi";
 import type { SkziRecord, SkziRecordInput } from "@/app/services/skziApi";
 import { SkziRecordModal } from "@/components/SkziRecordModal";
-import { logout } from "@/features/user/userSlice";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
 
 const PAGE_SIZE = 10;
 
@@ -20,9 +17,6 @@ const formatDate = (iso: string | null) => {
 };
 
 export default function App() {
-  const user = useAppSelector((state) => state.auth.user);
-  const dispatch = useAppDispatch();
-
   const [page, setPage] = useState(1);
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<SkziRecord | null>(null);
@@ -36,10 +30,6 @@ export default function App() {
   const total = data?.total ?? 0;
   const totalPages = data?.totalPages ?? 1;
   const currentPage = data?.page ?? page;
-
-  const expiresLabel = user?.passwordExpiresAt
-    ? new Date(user.passwordExpiresAt).toLocaleDateString("ru-RU")
-    : null;
 
   const openCreate = () => {
     setEditing(null);
@@ -73,36 +63,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-gray-900">
-      <header className="border-b border-gray-200 px-6 py-3">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 text-sm">
-          <div className="flex items-center gap-2 text-gray-600">
-            <span>{user?.email}</span>
-            {user?.role === "ADMIN" && (
-              <span className="rounded bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-800">
-                Администратор
-              </span>
-            )}
-            {expiresLabel && (
-              <span className="text-xs text-gray-400">· пароль до {expiresLabel}</span>
-            )}
-          </div>
-          <div className="flex items-center gap-4">
-            <Link to="/change-password" className="text-blue-600 hover:underline">
-              Сменить пароль
-            </Link>
-            <button onClick={() => dispatch(logout())} className="text-blue-600 hover:underline">
-              Выйти
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <div className="mx-auto max-w-7xl px-6 py-6">
-        <h1 className="mb-6 text-center text-2xl font-normal text-gray-900">
-          Журнал учета средств криптографической информации
-        </h1>
-
+    <div className="mx-auto max-w-7xl px-6 py-6">
         <div className="mb-4 flex items-center justify-between gap-4">
           <p className="text-sm text-gray-600">Всего записей: {total}</p>
           <button
@@ -249,7 +210,6 @@ export default function App() {
             </div>
           </div>
         )}
-      </div>
 
       {modalOpen && (
         <SkziRecordModal
