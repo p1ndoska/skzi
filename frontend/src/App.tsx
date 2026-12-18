@@ -6,6 +6,7 @@ import {
   useUpdateSkziRecordMutation,
 } from "@/app/services/skziApi";
 import type { SkziRecord, SkziRecordInput } from "@/app/services/skziApi";
+import { DeleteIconButton, EditIconButton } from "@/components/ActionButtons";
 import { SkziRecordModal } from "@/components/SkziRecordModal";
 
 const PAGE_SIZE = 10;
@@ -146,23 +147,11 @@ export default function App() {
                     </td>
                     <td className="border border-black px-3 py-2.5">{record.purpose}</td>
                     <td className="border border-black px-3 py-2.5">{record.note}</td>
-                    <td className="border border-black px-2 py-2.5 text-center whitespace-nowrap">
-                      <button
-                        type="button"
-                        onClick={() => openEdit(record)}
-                        className="mr-2 text-blue-600 hover:underline"
-                        title="Редактировать"
-                      >
-                        Изм.
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleDelete(record)}
-                        className="text-red-600 hover:underline"
-                        title="Удалить"
-                      >
-                        Удал.
-                      </button>
+                    <td className="border border-black px-2 py-2 text-center whitespace-nowrap">
+                      <div className="inline-flex items-center gap-1.5">
+                        <EditIconButton onClick={() => openEdit(record)} />
+                        <DeleteIconButton onClick={() => handleDelete(record)} />
+                      </div>
                     </td>
                   </tr>
                 ))

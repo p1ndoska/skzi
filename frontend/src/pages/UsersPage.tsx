@@ -7,6 +7,7 @@ import {
   useDeleteUserMutation,
   useGetUsersQuery,
 } from "@/app/services/usersApi";
+import { DeleteIconButton } from "@/components/ActionButtons";
 import { PasswordInput } from "@/components/PasswordInput";
 import { getErrorMessage } from "@/lib/errors";
 import { useAppSelector } from "@/store/hooks";
@@ -148,13 +149,7 @@ export default function UsersPage() {
                     {u.id === currentUser.id ? (
                       <span className="text-xs text-gray-400">Это вы</span>
                     ) : (
-                      <button
-                        type="button"
-                        onClick={() => handleDelete(u.id, u.username)}
-                        className="text-red-600 hover:underline"
-                      >
-                        Удалить
-                      </button>
+                      <DeleteIconButton onClick={() => handleDelete(u.id, u.username)} />
                     )}
                   </td>
                 </tr>
