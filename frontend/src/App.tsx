@@ -77,37 +77,37 @@ export default function App() {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse border border-black text-sm">
+          <table className="w-full border-collapse border border-black text-base leading-6 text-[#212529]">
             <thead>
-              <tr className="bg-gray-50 text-center">
-                <th className="w-14 border border-black px-2 py-3 font-medium">
+              <tr className="bg-white text-center">
+                <th className="w-14 border border-black px-2 py-3 align-middle font-bold text-[#212529]">
                   №<br />п/п
                 </th>
-                <th className="border border-black px-3 py-3 font-medium">
+                <th className="border border-black px-3 py-3 align-middle font-bold text-[#212529]">
                   Ф.И.О. работника
                 </th>
-                <th className="border border-black px-3 py-3 font-medium">
+                <th className="border border-black px-3 py-3 align-middle font-bold text-[#212529]">
                   Должность, подразделение
                 </th>
-                <th className="border border-black px-3 py-3 font-medium">
+                <th className="border border-black px-3 py-3 align-middle font-bold text-[#212529]">
                   Тип носителя
                 </th>
-                <th className="border border-black px-3 py-3 font-medium">
+                <th className="border border-black px-3 py-3 align-middle font-bold text-[#212529]">
                   Номер носителя (инвентарный и (или) серийный)
                 </th>
-                <th className="border border-black px-3 py-3 font-medium">
+                <th className="border border-black px-3 py-3 align-middle font-bold text-[#212529]">
                   Версия ПО
                 </th>
-                <th className="border border-black px-3 py-3 font-medium">
+                <th className="border border-black px-3 py-3 align-middle font-bold text-[#212529]">
                   Дата окончания сертификата
                 </th>
-                <th className="border border-black px-3 py-3 font-medium">
+                <th className="border border-black px-3 py-3 align-middle font-bold text-[#212529]">
                   Цель использования
                 </th>
-                <th className="border border-black px-3 py-3 font-medium">
+                <th className="border border-black px-3 py-3 align-middle font-bold text-[#212529]">
                   Примечание
                 </th>
-                <th className="w-24 border border-black px-2 py-3 font-medium">
+                <th className="w-24 border border-black px-2 py-3 align-middle font-bold text-[#212529]">
                   Действия
                 </th>
               </tr>
@@ -133,21 +133,23 @@ export default function App() {
                 </tr>
               ) : (
                 items.map((record, index) => (
-                  <tr key={record.id} className="hover:bg-gray-50">
-                    <td className="border border-black px-2 py-2.5 text-center">
-                      {(currentPage - 1) * PAGE_SIZE + index + 1}.
+                  <tr key={record.id} className="odd:bg-[#f2f2f2]/60 hover:bg-[#ececec]">
+                    <td className="border border-black px-2 py-2.5 align-top text-center">
+                      {(currentPage - 1) * PAGE_SIZE + index + 1}
                     </td>
-                    <td className="border border-black px-3 py-2.5">{record.employeeName}</td>
-                    <td className="border border-black px-3 py-2.5">{record.positionDepartment}</td>
-                    <td className="border border-black px-3 py-2.5">{record.carrierType}</td>
-                    <td className="border border-black px-3 py-2.5">{record.carrierNumber}</td>
-                    <td className="border border-black px-3 py-2.5">{record.softwareVersion}</td>
-                    <td className="border border-black px-3 py-2.5 text-center whitespace-nowrap">
+                    <td className="border border-black px-3 py-2.5 align-top font-bold">
+                      {record.employeeName}
+                    </td>
+                    <td className="border border-black px-3 py-2.5 align-top">{record.positionDepartment}</td>
+                    <td className="border border-black px-3 py-2.5 align-top">{record.carrierType}</td>
+                    <td className="border border-black px-3 py-2.5 align-top">{record.carrierNumber}</td>
+                    <td className="border border-black px-3 py-2.5 align-top">{record.softwareVersion}</td>
+                    <td className="border border-black px-3 py-2.5 align-top text-center whitespace-nowrap">
                       {formatDate(record.certExpirationDate)}
                     </td>
-                    <td className="border border-black px-3 py-2.5">{record.purpose}</td>
-                    <td className="border border-black px-3 py-2.5">{record.note}</td>
-                    <td className="border border-black px-2 py-2 text-center whitespace-nowrap">
+                    <td className="border border-black px-3 py-2.5 align-top">{record.purpose}</td>
+                    <td className="border border-black px-3 py-2.5 align-top">{record.note}</td>
+                    <td className="border border-black px-2 py-2 align-top text-center whitespace-nowrap">
                       <div className="inline-flex items-center gap-1.5">
                         <EditIconButton onClick={() => openEdit(record)} />
                         <DeleteIconButton onClick={() => handleDelete(record)} />

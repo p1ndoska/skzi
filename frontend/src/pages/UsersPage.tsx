@@ -87,14 +87,14 @@ export default function UsersPage() {
       </div>
 
       <div className="overflow-x-auto rounded-lg border border-gray-200">
-        <table className="w-full border-collapse text-sm">
+        <table className="w-full border-collapse text-base leading-6 text-[#212529]">
           <thead>
-            <tr className="border-b border-gray-200 bg-gray-50 text-left text-gray-600">
-              <th className="px-4 py-3 font-medium">Пользователь</th>
-              <th className="px-4 py-3 font-medium">Роль</th>
-              <th className="px-4 py-3 font-medium">Создан</th>
-              <th className="px-4 py-3 font-medium">Последний вход</th>
-              <th className="px-4 py-3 text-right font-medium">Действия</th>
+            <tr className="border-b border-gray-200 bg-white text-left text-[#212529]">
+              <th className="px-4 py-3 font-bold">Пользователь</th>
+              <th className="px-4 py-3 font-bold">Роль</th>
+              <th className="px-4 py-3 font-bold">Создан</th>
+              <th className="px-4 py-3 font-bold">Последний вход</th>
+              <th className="px-4 py-3 text-right font-bold">Действия</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200">
