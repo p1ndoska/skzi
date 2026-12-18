@@ -64,7 +64,7 @@ export default function App() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-6">
+    <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 pt-6">
         <div className="mb-4 flex items-center justify-between gap-4">
           <p className="text-sm text-gray-600">Всего записей: {total}</p>
           <button
@@ -76,7 +76,7 @@ export default function App() {
           </button>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="mb-6 overflow-x-auto">
           <table className="w-full border-collapse border border-black text-base leading-6 text-[#212529]">
             <thead>
               <tr className="bg-white text-center">
@@ -163,7 +163,7 @@ export default function App() {
         </div>
 
         {total > 0 && (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm text-gray-600">
+          <div className="sticky bottom-0 z-10 mt-auto -mx-6 flex flex-wrap items-center justify-between gap-2 border-t border-gray-200 bg-white/95 px-6 py-3 text-sm text-gray-600 shadow-[0_-2px_8px_rgba(0,0,0,0.06)] backdrop-blur-sm">
             <span>
               Страница {currentPage} из {totalPages}
             </span>
@@ -172,7 +172,7 @@ export default function App() {
                 type="button"
                 disabled={currentPage <= 1}
                 onClick={() => setPage(currentPage - 1)}
-                className="rounded border border-gray-300 px-3 py-1 hover:bg-gray-50 disabled:opacity-40"
+                className="rounded border border-gray-300 bg-white px-3 py-1 hover:bg-gray-50 disabled:opacity-40 cursor-pointer disabled:cursor-default"
               >
                 Назад
               </button>
@@ -181,10 +181,10 @@ export default function App() {
                   key={p}
                   type="button"
                   onClick={() => setPage(p)}
-                  className={`rounded border px-3 py-1 ${
+                  className={`rounded border px-3 py-1 cursor-pointer ${
                     p === currentPage
                       ? "border-blue-600 bg-blue-600 text-white"
-                      : "border-gray-300 hover:bg-gray-50"
+                      : "border-gray-300 bg-white hover:bg-gray-50"
                   }`}
                 >
                   {p}
@@ -194,7 +194,7 @@ export default function App() {
                 type="button"
                 disabled={currentPage >= totalPages}
                 onClick={() => setPage(currentPage + 1)}
-                className="rounded border border-gray-300 px-3 py-1 hover:bg-gray-50 disabled:opacity-40"
+                className="rounded border border-gray-300 bg-white px-3 py-1 hover:bg-gray-50 disabled:opacity-40 cursor-pointer disabled:cursor-default"
               >
                 Вперёд
               </button>
