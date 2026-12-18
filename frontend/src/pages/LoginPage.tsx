@@ -9,7 +9,7 @@ import { PasswordInput } from "@/components/PasswordInput";
 import { getErrorMessage } from "@/lib/errors";
 
 export default function LoginPage() {
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [login, { isLoading }] = useLoginMutation();
@@ -25,7 +25,7 @@ export default function LoginPage() {
     e.preventDefault();
     setError("");
     try {
-      const result = await login({ email, password }).unwrap();
+      const result = await login({ username, password }).unwrap();
       dispatch(setCredentials(result));
       navigate(result.user.mustChangePassword ? "/change-password" : "/", { replace: true });
     } catch (err) {
@@ -37,14 +37,14 @@ export default function LoginPage() {
     <AuthCard title="Вход в систему">
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-1">
-          <label htmlFor="email" className="block text-sm font-medium text-gray-700">
-            Email
+          <label htmlFor="username" className="block text-sm font-medium text-gray-700">
+            Имя пользователя
           </label>
           <input
-            id="email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            id="username"
+            type="text"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
             autoComplete="username"
             required
             className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none"

@@ -3,12 +3,16 @@ import type { PayloadAction } from "@reduxjs/toolkit";
 
 export interface User {
   id: number;
-  email: string;
+  username: string;
+  email?: string | null;
+  avatarUrl?: string | null;
   role: "ADMIN" | "USER";
   mustChangePassword: boolean;
   passwordExpired?: boolean;
   passwordChangedAt?: string | null;
   passwordExpiresAt?: string | null;
+  lastLoginAt?: string | null;
+  createdAt?: string | null;
 }
 
 interface AuthState {

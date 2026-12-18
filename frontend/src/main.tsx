@@ -9,6 +9,7 @@ import { Layout } from "@/components/Layout.tsx";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import LoginPage from "@/pages/LoginPage";
 import ChangePasswordPage from "@/pages/ChangePasswordPage";
+import UsersPage from "@/pages/UsersPage";
 
 const router = createBrowserRouter([
   { path: "/login", element: <LoginPage /> },
@@ -19,7 +20,10 @@ const router = createBrowserRouter([
       {
         path: "/",
         element: <Layout />,
-        children: [{ index: true, element: <App /> }],
+        children: [
+          { index: true, element: <App /> },
+          { path: "users", element: <UsersPage /> },
+        ],
       },
     ],
   },

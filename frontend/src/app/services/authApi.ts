@@ -8,7 +8,7 @@ interface AuthResponse {
 
 export const authApi = api.injectEndpoints({
   endpoints: (builder) => ({
-    login: builder.mutation<AuthResponse, { email: string; password: string }>({
+    login: builder.mutation<AuthResponse, { username: string; password: string }>({
       query: (body) => ({ url: "/auth/login", method: "POST", body }),
       async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
         try {
